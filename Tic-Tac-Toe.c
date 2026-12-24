@@ -82,9 +82,9 @@ int playPVP(){
     char name1[50], name2[50];
 
     printf("Enter The Name Of Player 1 (X) ");
-    scanf("%s", name1);
+    scanf("%49s", name1);
     printf("Enter The Name Of Player 2 (O) ");
-    scanf("%s", name2);
+    scanf("%49s", name2);
 
     while(1){
         drawBoard();
@@ -191,22 +191,33 @@ int playVScomputer(){
 }
 
 int main(){
-    int x;
+    int x = 0;
+    int c;
 
     printf("-----LET'S PLAY-----\n=====TIC TAC TOE=====\n\n");
-    printf("In Which Mode Do You Want To Play\n");
-    printf("If You Want To Play Player VS Player, Type 1\n");
-    printf("If You Want To Play With Computer, Type 2\n");
-    printf("Enter The Type:");
+    printf("1. Player vs Player\n");
+    printf("2. Player vs Computer\n");
 
-    scanf("%d",&x);
-    
+    while(x != 1 && x != 2){
+        printf("Enter your choice (1 or 2): ");
+
+        if(scanf("%d", &x) != 1){
+            x = 0;                      // a letter was typed
+        }
+
+        // throw away the rest of the line
+        while((c = getchar()) != '\n' && c != EOF);
+
+        if(c == EOF){
+            return 0;                   // no more input
+        }
+    }
+
     if(x == 1){
         playPVP();
     }else{
         playVScomputer();
     }
-    
 
     return 0;
 }
